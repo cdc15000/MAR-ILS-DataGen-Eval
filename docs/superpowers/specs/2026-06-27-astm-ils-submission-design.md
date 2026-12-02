@@ -16,7 +16,7 @@ Prepare a complete submission package for registering a new ASTM work item throu
 
 | Layer | Document | Role | Status |
 |---|---|---|---|
-| 1 | IEC 60601-2-44 Ed. 4 Clause 203.6.7.101 | Requires MAR availability, user info, DICOM recording | FDIS approved 2026-07-17; approved for publication 2026-10-09; publication scheduled 2026-11-20 |
+| 1 | IEC 60601-2-44 Ed. 4 Clause 203.6.7.101 | Requires MAR availability, user info, DICOM recording | FDIS approved 2026-07-17; approved for publication 2026-10-09; published 2026-12-01 |
 | 2 | ASTM FXXXX, this submission | TYPE TEST measuring ΔAUC | Work item WK101378 registered 2026-11-05; task group F04.15.24 |
 | 3 | FDA guidance | Acceptance criteria: non-degradation threshold | Conceptual framework drafted |
 
