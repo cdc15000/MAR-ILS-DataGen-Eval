@@ -15,9 +15,9 @@
 
 This repository is the reference software for a proposed ASTM test method, **ASTM WK101378**: *Standard Test Method for Evaluation of Metal Artifact Reduction (MAR) Performance in Tomographic Imaging Systems Using a Model Observer*. It also supports **ILS 2165**, the interlaboratory study (ILS) that will measure the method's precision under ASTM E691.
 
-[IEC 60601-2-44 Ed. 4](https://webstore.iec.ch/en/publication/105244), the international safety standard for CT scanners, was published on December 1, 2026. Its Clause 203.6.7.101 requires a CT scanner to provide a MAR method, describe its use cases and known limitations, and record its use in the DICOM image header. Compliance is checked from the documentation; the standard contains no performance test for MAR. This test method is intended to provide one.
+[IEC 60601-2-44 Ed. 4](https://webstore.iec.ch/en/publication/105244), the international safety standard for CT scanners, was published on December 1, 2026. Clause 203.6.7.101 requires a CT scanner to provide a MAR method, describe its use cases and known limitations, and record its use in the DICOM image header. Compliance is checked from the documentation. Currently, the standard contains no performance test for MAR.
 
-The method follows the framework published by FDA researchers in [Vaishnav et al., *Medical Physics* 47(8), 2020](https://doi.org/10.1002/mp.14231). It provides:
+This test method follows the framework published by FDA researchers in [Vaishnav et al., *Medical Physics* 47(8), 2020](https://doi.org/10.1002/mp.14231). It provides:
 
 1. a simulated CT dataset of a head phantom with metal implants;
 2. a reference reconstruction;
