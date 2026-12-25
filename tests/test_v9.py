@@ -39,6 +39,54 @@ class TestAntler:
         assert cho_v9.resub_auc(v1, v2, 2.5) < cho_v9.resub_auc(v1, v2, 0.0)
 
 
+class TestObserverTheory:
+    """Monte Carlo checks of the identities on the wiki page "Observer Derivations"."""
+
+    @staticmethod
+    def _gaussian_pair(seed, n=20000, p=8):
+        rng = np.random.default_rng(seed)
+        a = rng.standard_normal((p, p))
+        cov = a @ a.T + p * np.eye(p)                  # correlated, well conditioned
+        dmu = rng.standard_normal(p)
+        dmu *= 1.1 / np.sqrt(dmu @ np.linalg.solve(cov, dmu))   # true Hotelling SNR = 1.1
+        chol = np.linalg.cholesky(cov)
+        draw = lambda m: rng.standard_normal((n, p)) @ chol.T + m
+        return cov, dmu, draw
+
+    def test_auc_equals_phi_snr_over_root2(self):
+        # Identity 3: the empirical (Mann-Whitney) AUC of the true Hotelling statistic
+        # matches Phi(SNR/sqrt 2), and the scorer's hold-out AUC agrees.
+        from scipy.stats import mannwhitneyu
+        cov, dmu, draw = self._gaussian_pair(11)
+        w = np.linalg.solve(cov, dmu)
+        t1, t2 = draw(0) @ w, draw(dmu) @ w
+        auc_emp = mannwhitneyu(t2, t1).statistic / (t1.size * t2.size)
+        auc_theory = norm.cdf(1.1 / np.sqrt(2))
+        assert auc_emp == pytest.approx(auc_theory, abs=0.01)
+        v = [draw(m) for m in (0, dmu, 0, dmu)]
+        assert cho_v9.holdout_auc(*v) == pytest.approx(auc_theory, abs=0.01)
+
+    def test_hotelling_template_maximizes_snr(self):
+        # Identity 1: no other linear template gives a higher SNR than Sigma^-1 dmu.
+        cov, dmu, _ = self._gaussian_pair(12)
+        snr = lambda w: (w @ dmu) / np.sqrt(w @ cov @ w)
+        best = snr(np.linalg.solve(cov, dmu))
+        assert best == pytest.approx(1.1, rel=1e-9)
+        rng = np.random.default_rng(13)
+        others = [dmu] + [rng.standard_normal(dmu.size) for _ in range(200)]
+        assert all(abs(snr(w)) <= best + 1e-12 for w in others)
+
+    def test_channel_mixing_leaves_auc_unchanged(self):
+        # Identity 2: an invertible change of channels (scaling or mixing) does not
+        # change the Hotelling observer's AUC.
+        rng = np.random.default_rng(14)
+        dmu = np.r_[0.9, 0.3, np.zeros(6)]
+        v1, v2 = rng.standard_normal((2000, 8)), rng.standard_normal((2000, 8)) + dmu
+        mix = rng.standard_normal((8, 8)) + 3 * np.eye(8)
+        assert cho_v9.resub_auc(v1 @ mix, v2 @ mix) == pytest.approx(
+            cho_v9.resub_auc(v1, v2), abs=1e-9)
+
+
 class TestDDOG:
     def test_shape_and_symmetry(self):
         u = ddog_channels(vp.ROI_PX)
