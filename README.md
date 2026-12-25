@@ -24,6 +24,8 @@ This test method follows the framework published by FDA researchers in [Vaishnav
 3. a model observer that scores how well a faint lesion can be detected;
 4. two reference MAR methods with known effects, used as controls.
 
+Background on the method is in the [wiki](https://github.com/cdc15000/MAR-ILS-DataGen-Eval/wiki): [Technical Foundation](https://github.com/cdc15000/MAR-ILS-DataGen-Eval/wiki/Technical-Foundation), [Phantom Design (v9)](https://github.com/cdc15000/MAR-ILS-DataGen-Eval/wiki/Phantom-Design-%28v9%29) and [Observer Derivations](https://github.com/cdc15000/MAR-ILS-DataGen-Eval/wiki/Observer-Derivations).
+
 ### The Test Method
 
 #### What the Test Measures
